@@ -6,7 +6,7 @@ public static void main(String[] args) {
 
     GestionVehiculos.cargaMasivaVehiculos();
 
-    GestionVehiculos.mostrarVehiculos();
+    GestionVehiculos.generarReporteHTMLFlota();
 
 }
 }

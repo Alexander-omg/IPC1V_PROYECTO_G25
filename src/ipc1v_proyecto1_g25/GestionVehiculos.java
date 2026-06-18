@@ -3,6 +3,8 @@ package ipc1v_proyecto1_g25;
 import java.util.Scanner;
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.PrintWriter;
 
 public class GestionVehiculos {
 
@@ -253,4 +255,51 @@ public static void mostrarVehiculos(Vehiculo[] arreglo) {
         System.out.println("Error al leer vehiculos.csv");
     }
     }
+    public static void generarReporteHTMLFlota() {
+
+    try {
+        PrintWriter pw = new PrintWriter(new FileWriter("reporte_flota.html"));
+
+        pw.println("<!DOCTYPE html>");
+        pw.println("<html>");
+        pw.println("<head>");
+        pw.println("<meta charset='UTF-8'>");
+        pw.println("<title>Reporte de Flota</title>");
+        pw.println("<style>");
+        pw.println("body { font-family: Arial; background: #f2f2f2; padding: 20px; }");
+        pw.println("h1 { text-align: center; }");
+        pw.println(".contenedor { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }");
+        pw.println(".card { background: white; width: 250px; padding: 15px; border-radius: 10px; box-shadow: 0 0 8px gray; }");
+        pw.println(".card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }");
+        pw.println(".estado { font-weight: bold; }");
+        pw.println("</style>");
+        pw.println("</head>");
+        pw.println("<body>");
+        pw.println("<h1>Catálogo Visual de la Flota Operativa</h1>");
+        pw.println("<div class='contenedor'>");
+        for (int i = 0; i < vehiculos.length; i++) {
+
+            if (vehiculos[i] != null) {
+
+                pw.println("<div class='card'>");
+                pw.println("<img src='" + vehiculos[i].getImagen() + "' alt='Vehiculo'>");
+                pw.println("<h2>" + vehiculos[i].getMarca() + " " + vehiculos[i].getModelo() + "</h2>");
+                pw.println("<p><b>ID:</b> " + vehiculos[i].getId() + "</p>");
+                pw.println("<p><b>Capacidad:</b> " + vehiculos[i].getCapacidadMax() + " kg</p>");
+                pw.println("<p class='estado'><b>Estado:</b> " + vehiculos[i].getEstado() + "</p>");
+                pw.println("</div>");
+            }
+        }
+        pw.println("</div>");
+        pw.println("</body>");
+        pw.println("</html>");
+
+        pw.close();
+
+        System.out.println("Reporte HTML de flota generado correctamente.");
+
+    } catch (Exception e) {
+        System.out.println("Error al generar el reporte HTML.");
+    }
+}
 }
