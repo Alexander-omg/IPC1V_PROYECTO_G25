@@ -282,7 +282,7 @@ public static void mostrarVehiculos(Vehiculo[] arreglo) {
             if (vehiculos[i] != null) {
 
                 pw.println("<div class='card'>");
-                pw.println("<img src='" + vehiculos[i].getImagen() + "' alt='Vehiculo'>");
+                pw.println("<img src='Imagenes/" + vehiculos[i].getImagen() + "' alt='Vehiculo'>");
                 pw.println("<h2>" + vehiculos[i].getMarca() + " " + vehiculos[i].getModelo() + "</h2>");
                 pw.println("<p><b>ID:</b> " + vehiculos[i].getId() + "</p>");
                 pw.println("<p><b>Capacidad:</b> " + vehiculos[i].getCapacidadMax() + " kg</p>");
