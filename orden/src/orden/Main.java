@@ -17,7 +17,10 @@ public static void main(String[] args) {
         System.out.println("2. Mostrar Ordenes");
         System.out.println("3. Buscar Orden");
         System.out.println("4. Cambiar Estado");
-        System.out.println("5. Salir");
+        System.out.println("5. Asignar Vehiculo");
+        System.out.println("6. Desasignar Vehiculo");
+        System.out.println("7. Modificar Orden");
+        System.out.println("8. Salir");
         System.out.print("Seleccione una opcion: ");
 
         opcion = sc.nextInt();
@@ -42,6 +45,18 @@ public static void main(String[] args) {
                 break;
 
              case 5:
+                asignarVehiculo();
+                break;
+             
+             case 6:
+                desasignarVehiculo();
+                break;
+            
+             case 7:
+                modificarOrden();
+                break;
+
+             case 8:
                 System.out.println("Saliendo...");
                 break;
 
@@ -49,7 +64,7 @@ public static void main(String[] args) {
                 System.out.println("Opcion invalida.");
         }
 
-    } while (opcion != 5);
+    } while (opcion != 8);
 }
 //Registro de Orden//
    public static void registrarOrden() {
@@ -108,6 +123,8 @@ public static void main(String[] args) {
                     + "," + ordenes[i].getDestinoY() + ")");
             System.out.println("Estado: " + ordenes[i].getEstado());
             System.out.println("------------------------");
+            System.out.println("Vehiculo: "
+        + ordenes[i].getIdVehiculoAsignado());
         }
     }
 
@@ -124,6 +141,47 @@ public static void main(String[] args) {
     }
 
     return -1;
+}
+   //Modificar Orden//
+   public static void modificarOrden() {
+
+    System.out.print("Ingrese el ID de la orden: ");
+    String idBuscar = sc.nextLine();
+
+    for (int i = 0; i < ordenes.length; i++) {
+
+        if (ordenes[i] != null &&
+            ordenes[i].getIdOrden().equalsIgnoreCase(idBuscar)) {
+
+            if (ordenes[i].getEstado().equalsIgnoreCase("En Ruta")) {
+                System.out.println("No se puede modificar una orden en ruta.");
+                return;
+            }
+
+            System.out.print("Nueva descripcion: ");
+            String descripcion = sc.nextLine();
+
+            System.out.print("Nuevo peso: ");
+            double peso = sc.nextDouble();
+
+            System.out.print("Nuevo destino X: ");
+            int x = sc.nextInt();
+
+            System.out.print("Nuevo destino Y: ");
+            int y = sc.nextInt();
+            sc.nextLine();
+
+            ordenes[i].setDescripcion(descripcion);
+            ordenes[i].setPesoPaquete(peso);
+            ordenes[i].setDestinoX(x);
+            ordenes[i].setDestinoY(y);
+
+            System.out.println("Orden modificada correctamente.");
+            return;
+        }
+    }
+
+    System.out.println("Orden no encontrada.");
 }
    //Busqueda de Orden//
    public static void buscarOrden() {
@@ -199,5 +257,52 @@ public static void main(String[] args) {
     if (!encontrada) {
         System.out.println("Orden no encontrada.");
     }
+}
+   //Asignacion de Vehiculo
+   public static void asignarVehiculo() {
+
+    System.out.print("Ingrese el ID de la orden: ");
+    String idBuscar = sc.nextLine();
+
+    for (int i = 0; i < ordenes.length; i++) {
+
+        if (ordenes[i] != null &&
+            ordenes[i].getIdOrden().equalsIgnoreCase(idBuscar)) {
+
+            System.out.print("Ingrese el ID del vehiculo: ");
+            String idVehiculo = sc.nextLine();
+
+            ordenes[i].setIdVehiculoAsignado(idVehiculo);
+
+            System.out.println("Vehiculo asignado correctamente.");
+            return;
+        }
+    }
+
+    System.out.println("Orden no encontrada.");
+}
+   public static void desasignarVehiculo() {
+
+    System.out.print("Ingrese el ID de la orden: ");
+    String idBuscar = sc.nextLine();
+
+    for (int i = 0; i < ordenes.length; i++) {
+
+        if (ordenes[i] != null &&
+            ordenes[i].getIdOrden().equalsIgnoreCase(idBuscar)) {
+
+            if (ordenes[i].getIdVehiculoAsignado() == null) {
+                System.out.println("La orden no tiene vehiculo asignado.");
+                return;
+            }
+
+            ordenes[i].setIdVehiculoAsignado(null);
+
+            System.out.println("Vehiculo desasignado correctamente.");
+            return;
+        }
+    }
+
+    System.out.println("Orden no encontrada.");
 }
 }
