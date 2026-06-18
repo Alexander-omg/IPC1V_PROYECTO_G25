@@ -7,11 +7,35 @@ public class Main {
     static Scanner sc = new Scanner(System.in);
     static Orden[] ordenes = new Orden[50];
 
-    public static void main(String[] args) {
+public static void main(String[] args) {
 
-        System.out.println("Sistema PonchiTruck");
+    int opcion;
 
-    }
+    do {
+        System.out.println("\n===== PONCHITRUCK =====");
+        System.out.println("1. Registrar Orden");
+        System.out.println("2. Salir");
+        System.out.print("Seleccione una opcion: ");
+
+        opcion = sc.nextInt();
+        sc.nextLine();
+
+        switch (opcion) {
+
+            case 1:
+                registrarOrden();
+                break;
+
+            case 2:
+                System.out.println("Saliendo...");
+                break;
+
+            default:
+                System.out.println("Opcion invalida.");
+        }
+
+    } while (opcion != 2);
+}
 //Registro de Orden//
    public static void registrarOrden() {
 
