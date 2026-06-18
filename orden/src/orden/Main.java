@@ -14,7 +14,9 @@ public static void main(String[] args) {
     do {
         System.out.println("\n===== PONCHITRUCK =====");
         System.out.println("1. Registrar Orden");
-        System.out.println("2. Salir");
+        System.out.println("2. Mostrar Ordenes");
+        System.out.println("3. Buscar Orden");
+        System.out.println("4. Salir");
         System.out.print("Seleccione una opcion: ");
 
         opcion = sc.nextInt();
@@ -27,6 +29,14 @@ public static void main(String[] args) {
                 break;
 
             case 2:
+                mostrarOrdenes();
+                break;
+
+             case 3:
+                buscarOrden();
+                break;
+
+             case 4:
                 System.out.println("Saliendo...");
                 break;
 
@@ -34,7 +44,7 @@ public static void main(String[] args) {
                 System.out.println("Opcion invalida.");
         }
 
-    } while (opcion != 2);
+    } while (opcion != 4);
 }
 //Registro de Orden//
    public static void registrarOrden() {
@@ -75,6 +85,31 @@ public static void main(String[] args) {
         System.out.println("No hay espacio disponible.");
     }
 }
+   //Mostrar Orden//
+   public static void mostrarOrdenes() {
+
+    boolean hayOrdenes = false;
+
+    for (int i = 0; i < ordenes.length; i++) {
+
+        if (ordenes[i] != null) {
+
+            hayOrdenes = true;
+
+            System.out.println("\nID: " + ordenes[i].getIdOrden());
+            System.out.println("Descripcion: " + ordenes[i].getDescripcion());
+            System.out.println("Peso: " + ordenes[i].getPesoPaquete());
+            System.out.println("Destino: (" + ordenes[i].getDestinoX()
+                    + "," + ordenes[i].getDestinoY() + ")");
+            System.out.println("Estado: " + ordenes[i].getEstado());
+            System.out.println("------------------------");
+        }
+    }
+
+    if (!hayOrdenes) {
+        System.out.println("No hay ordenes registradas.");
+    }
+}
    private static int buscarPosicionLibre() {
 
     for (int i = 0; i < ordenes.length; i++) {
@@ -84,5 +119,33 @@ public static void main(String[] args) {
     }
 
     return -1;
+}
+   //Busqueda de Orden//
+   public static void buscarOrden() {
+
+    System.out.print("Ingrese el ID de la orden: ");
+    String idBuscar = sc.nextLine();
+
+    boolean encontrada = false;
+
+    for (int i = 0; i < ordenes.length; i++) {
+
+        if (ordenes[i] != null &&
+            ordenes[i].getIdOrden().equalsIgnoreCase(idBuscar)) {
+
+            encontrada = true;
+
+            System.out.println("\nID: " + ordenes[i].getIdOrden());
+            System.out.println("Descripcion: " + ordenes[i].getDescripcion());
+            System.out.println("Peso: " + ordenes[i].getPesoPaquete());
+            System.out.println("Estado: " + ordenes[i].getEstado());
+
+            break;
+        }
+    }
+
+    if (!encontrada) {
+        System.out.println("Orden no encontrada.");
+    }
 }
 }
