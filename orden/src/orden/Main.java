@@ -16,7 +16,8 @@ public static void main(String[] args) {
         System.out.println("1. Registrar Orden");
         System.out.println("2. Mostrar Ordenes");
         System.out.println("3. Buscar Orden");
-        System.out.println("4. Salir");
+        System.out.println("4. Cambiar Estado");
+        System.out.println("5. Salir");
         System.out.print("Seleccione una opcion: ");
 
         opcion = sc.nextInt();
@@ -36,7 +37,11 @@ public static void main(String[] args) {
                 buscarOrden();
                 break;
 
-             case 4:
+            case 4:
+                cambiarEstadoOrden();
+                break;
+
+             case 5:
                 System.out.println("Saliendo...");
                 break;
 
@@ -44,7 +49,7 @@ public static void main(String[] args) {
                 System.out.println("Opcion invalida.");
         }
 
-    } while (opcion != 4);
+    } while (opcion != 5);
 }
 //Registro de Orden//
    public static void registrarOrden() {
@@ -140,6 +145,53 @@ public static void main(String[] args) {
             System.out.println("Peso: " + ordenes[i].getPesoPaquete());
             System.out.println("Estado: " + ordenes[i].getEstado());
 
+            break;
+        }
+    }
+
+    if (!encontrada) {
+        System.out.println("Orden no encontrada.");
+    }
+}
+   //Cambio de Estado//
+   public static void cambiarEstadoOrden() {
+
+    System.out.print("Ingrese el ID de la orden: ");
+    String idBuscar = sc.nextLine();
+
+    boolean encontrada = false;
+
+    for (int i = 0; i < ordenes.length; i++) {
+
+        if (ordenes[i] != null &&
+            ordenes[i].getIdOrden().equalsIgnoreCase(idBuscar)) {
+
+            encontrada = true;
+
+            System.out.println("1. Pendiente");
+            System.out.println("2. En Ruta");
+            System.out.println("3. Entregada");
+            System.out.print("Seleccione el nuevo estado: ");
+
+            int opcion = sc.nextInt();
+            sc.nextLine();
+
+            switch (opcion) {
+                case 1:
+                    ordenes[i].setEstado("Pendiente");
+                    break;
+                case 2:
+                    ordenes[i].setEstado("En Ruta");
+                    break;
+                case 3:
+                    ordenes[i].setEstado("Entregada");
+                    break;
+                default:
+                    System.out.println("Opcion invalida.");
+                    return;
+            }
+
+            System.out.println("Estado actualizado correctamente.");
             break;
         }
     }
