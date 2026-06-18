@@ -4,11 +4,9 @@ public class IPC1V_PROYECTO1_G25 {
 
 public static void main(String[] args) {
 
-    GestionVehiculos.cargarPrueba();
-
-    GestionVehiculos.eliminarVehiculo();
+    GestionVehiculos.cargaMasivaVehiculos();
 
     GestionVehiculos.mostrarVehiculos();
-}
 
+}
 }

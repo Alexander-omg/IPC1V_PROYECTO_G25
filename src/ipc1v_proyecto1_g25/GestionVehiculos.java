@@ -1,48 +1,54 @@
 package ipc1v_proyecto1_g25;
 
 import java.util.Scanner;
+import java.io.BufferedReader;
+import java.io.FileReader;
 
 public class GestionVehiculos {
 
     static Vehiculo[] vehiculos = new Vehiculo[25];
     static Scanner sc = new Scanner(System.in);
 
-    public static void cargarPrueba() {
+public static void cargarPrueba() {
 
-        vehiculos[0] = new Vehiculo(
-                "V01",
-                "Toyota",
-                "Dyna",
-                3000,
-                "Disponible",
-                "toyota.jpg"
-        );
+    vehiculos[0] = new Vehiculo(
+            "V01",
+            "Toyota",
+            "Dyna",
+            3000,
+            "Disponible",
+            "toyota.jpg"
+    );
 
-        vehiculos[1] = new Vehiculo(
-                "V02",
-                "Ford",
-                "F350",
-                2800,
-                "Disponible",
-                "ford.jpg"
-        );
-    }
+    vehiculos[1] = new Vehiculo(
+            "V02",
+            "Ford",
+            "F350",
+            5000,
+            "Disponible",
+            "ford.jpg"
+    );
+}
 
-    public static void mostrarVehiculos() {
+public static void mostrarVehiculos() {
+    mostrarVehiculos(vehiculos);
+}
 
-        for (int i = 0; i < vehiculos.length; i++) {
+public static void mostrarVehiculos(Vehiculo[] arreglo) {
 
-            if (vehiculos[i] != null) {
+    for (int i = 0; i < arreglo.length; i++) {
 
-                System.out.println("ID: " + vehiculos[i].getId());
-                System.out.println("Marca: " + vehiculos[i].getMarca());
-                System.out.println("Modelo: " + vehiculos[i].getModelo());
-                System.out.println("Capacidad: " + vehiculos[i].getCapacidadMax());
-                System.out.println("Estado: " + vehiculos[i].getEstado());
-                System.out.println("--------------------");
-            }
+        if (arreglo[i] != null) {
+
+            System.out.println("ID: " + arreglo[i].getId());
+            System.out.println("Marca: " + arreglo[i].getMarca());
+            System.out.println("Modelo: " + arreglo[i].getModelo());
+            System.out.println("Capacidad: " + arreglo[i].getCapacidadMax());
+            System.out.println("Estado: " + arreglo[i].getEstado());
+            System.out.println("--------------------");
         }
     }
+}
 
     public static Vehiculo buscarVehiculo(String id) {
 
@@ -160,5 +166,91 @@ public class GestionVehiculos {
         }
 
         System.out.println("Vehículo no encontrado.");
-    }   
+    }
+     public static Vehiculo[] copiarVehiculos() {
+
+    Vehiculo[] copia = new Vehiculo[25];
+
+    for (int i = 0; i < vehiculos.length; i++) {
+        copia[i] = vehiculos[i];
+    }
+
+    return copia;
+}
+     public static void ordenarPorMarca() {
+
+    Vehiculo[] copia = copiarVehiculos();
+
+    for (int i = 0; i < copia.length - 1; i++) {
+
+        for (int j = 0; j < copia.length - 1 - i; j++) {
+
+            if (copia[j] != null && copia[j + 1] != null) {
+
+                if (copia[j].getMarca().compareToIgnoreCase(copia[j + 1].getMarca()) > 0) {
+
+                    Vehiculo temp = copia[j];
+                    copia[j] = copia[j + 1];
+                    copia[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    mostrarVehiculos(copia);
+}
+    public static void ordenarPorCapacidad() {
+        Vehiculo[] copia = copiarVehiculos();
+       for (int i = 0; i < copia.length - 1; i++) {
+         for (int j = 0; j < copia.length - 1 - i; j++) {
+             if (copia[j] != null && copia[j + 1] != null) {
+                 if (copia[j].getCapacidadMax() < copia[j + 1].getCapacidadMax()) {
+
+                    Vehiculo temp = copia[j];
+                    copia[j] = copia[j + 1];
+                    copia[j + 1] = temp;
+             }
+         }  
+       }   
+    }
+       mostrarVehiculos(copia);
+    }
+    public static void cargaMasivaVehiculos() {
+
+    try {
+        BufferedReader br = new BufferedReader(new FileReader("vehiculos.csv"));
+        String linea;
+
+        while ((linea = br.readLine()) != null) {
+
+            String[] datos = linea.split(",");
+
+            if (datos.length == 6) {
+                                String id = datos[0];
+                String marca = datos[1];
+                String modelo = datos[2];
+                double capacidad = Double.parseDouble(datos[3]);
+                String estado = datos[4];
+                String imagen = datos[5];
+
+                if (buscarVehiculo(id) == null) {
+
+                    for (int i = 0; i < vehiculos.length; i++) {
+                        if (vehiculos[i] == null) {
+                            vehiculos[i] = new Vehiculo(id, marca, modelo, capacidad, estado, imagen);
+                            break;
+                    }
+            }
+                    } else {
+                    System.out.println("ID repetido ignorado: " + id);
+                }
+            }
+        }
+        br.close();
+        System.out.println("Carga masiva finalizada.");
+
+    } catch (Exception e) {
+        System.out.println("Error al leer vehiculos.csv");
+    }
+    }
 }
