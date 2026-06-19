@@ -6,6 +6,12 @@ public class Main {
 
     static Scanner sc = new Scanner(System.in);
     static Orden[] ordenes = new Orden[50];
+    static int posX = 0;
+    static int posY = 0;
+    static String ordenPausada = null;
+    static String[] historial = new String[200];
+    static int contadorHistorial = 0;
+    static char[][] mapa = new char[10][10];
 
 public static void main(String[] args) {
 
@@ -19,8 +25,10 @@ public static void main(String[] args) {
         System.out.println("4. Cambiar Estado");
         System.out.println("5. Asignar Vehiculo");
         System.out.println("6. Desasignar Vehiculo");
-        System.out.println("7. Modificar Orden");
-        System.out.println("8. Salir");
+        System.out.println("7. Historial");
+        System.out.println("8. Modificar Orden");
+        System.out.println("9. Simular Despacho");
+        System.out.println("10. Salir");
         System.out.print("Seleccione una opcion: ");
 
         opcion = sc.nextInt();
@@ -53,10 +61,18 @@ public static void main(String[] args) {
                 break;
             
              case 7:
-                modificarOrden();
+                mostrarHistorial();
                 break;
 
              case 8:
+                modificarOrden();
+                break;
+                
+            case 9:
+                simularDespacho();
+                break;
+                
+            case 10:
                 System.out.println("Saliendo...");
                 break;
 
@@ -64,13 +80,18 @@ public static void main(String[] args) {
                 System.out.println("Opcion invalida.");
         }
 
-    } while (opcion != 8);
+    } while (opcion != 10);
 }
 //Registro de Orden//
    public static void registrarOrden() {
 
     System.out.print("ID de la orden: ");
     String id = sc.nextLine();
+    
+    if (existeOrden(id)) {
+    System.out.println("Error: el ID ya existe.");
+    return;
+}
 
     System.out.print("Descripcion: ");
     String descripcion = sc.nextLine();
@@ -101,6 +122,7 @@ public static void main(String[] args) {
     if (pos != -1) {
         ordenes[pos] = nuevaOrden;
         System.out.println("Orden registrada correctamente.");
+        agregarHistorial("Orden " + id + " registrada.");
     } else {
         System.out.println("No hay espacio disponible.");
     }
@@ -132,6 +154,15 @@ public static void main(String[] args) {
         System.out.println("No hay ordenes registradas.");
     }
 }
+   //Historial//
+   public static void agregarHistorial(String mensaje) {
+
+    if (contadorHistorial < historial.length) {
+        historial[contadorHistorial] = mensaje;
+        contadorHistorial++;
+    }
+}
+   //Posicion Libre//
    private static int buscarPosicionLibre() {
 
     for (int i = 0; i < ordenes.length; i++) {
@@ -250,6 +281,10 @@ public static void main(String[] args) {
             }
 
             System.out.println("Estado actualizado correctamente.");
+            agregarHistorial("Estado de la orden "
+                        + ordenes[i].getIdOrden()
+                        + " cambiado a "
+                        + ordenes[i].getEstado());
             break;
         }
     }
@@ -275,12 +310,17 @@ public static void main(String[] args) {
             ordenes[i].setIdVehiculoAsignado(idVehiculo);
 
             System.out.println("Vehiculo asignado correctamente.");
+            agregarHistorial("Vehiculo "
+                     + idVehiculo
+                     + " asignado a "
+                     + ordenes[i].getIdOrden());
             return;
         }
     }
 
     System.out.println("Orden no encontrada.");
 }
+   //Desasignar vehiculo//
    public static void desasignarVehiculo() {
 
     System.out.print("Ingrese el ID de la orden: ");
@@ -299,10 +339,178 @@ public static void main(String[] args) {
             ordenes[i].setIdVehiculoAsignado(null);
 
             System.out.println("Vehiculo desasignado correctamente.");
+            agregarHistorial("Vehiculo desasignado de "
+            + ordenes[i].getIdOrden());
             return;
         }
     }
 
     System.out.println("Orden no encontrada.");
+}
+   //Historial//
+   public static void mostrarHistorial() {
+
+    for (int i = 0; i < contadorHistorial; i++) {
+        System.out.println(historial[i]);
+    }
+}
+   //ID repetido//
+   public static boolean existeOrden(String id) {
+
+    for (int i = 0; i < ordenes.length; i++) {
+
+        if (ordenes[i] != null &&
+            ordenes[i].getIdOrden().equalsIgnoreCase(id)) {
+
+            return true;
+        }
+    }
+
+    return false;
+}
+   //Validez de capacidad//
+   public static double calcularCargaVehiculo(String idVehiculo) {
+
+    double carga = 0;
+
+    for (int i = 0; i < ordenes.length; i++) {
+
+        if (ordenes[i] != null &&
+            idVehiculo.equalsIgnoreCase(
+                    ordenes[i].getIdVehiculoAsignado())) {
+
+            carga += ordenes[i].getPesoPaquete();
+        }
+    }
+
+    return carga;
+}
+   //Mapa//
+   public static void mostrarMapa(int vehiculoX, int vehiculoY,
+                               int destinoX, int destinoY) {
+
+    for (int i = 0; i < 10; i++) {
+
+        for (int j = 0; j < 10; j++) {
+
+            if (i == vehiculoY && j == vehiculoX) {
+
+                System.out.print("V ");
+
+            } else if (i == destinoY && j == destinoX) {
+
+                System.out.print("D ");
+
+            } else {
+
+                System.out.print(". ");
+            }
+        }
+
+        System.out.println();
+    }
+}
+   //Simulador del despacho//
+   public static void simularDespacho() {
+
+    System.out.print("Ingrese ID de la orden: ");
+    String idBuscar = sc.nextLine();
+
+    Orden orden = null;
+
+    for (int i = 0; i < ordenes.length; i++) {
+
+        if (ordenes[i] != null &&
+            ordenes[i].getIdOrden().equalsIgnoreCase(idBuscar)) {
+
+            orden = ordenes[i];
+            break;
+        }
+    }
+
+    if (orden == null) {
+
+        System.out.println("Orden no encontrada.");
+        return;
+    }
+    
+    orden.setEstado("En Ruta");
+
+    int x;
+    int y;
+
+    if (ordenPausada != null &&
+    ordenPausada.equalsIgnoreCase(
+            orden.getIdOrden())) {
+
+        x = posX;
+        y = posY;
+
+    } else {
+
+        x = 0;
+        y = 0;
+    } 
+
+    while (x != orden.getDestinoX()
+            || y != orden.getDestinoY()) {
+
+        mostrarMapa(
+                x,
+                y,
+                orden.getDestinoX(),
+                orden.getDestinoY());
+
+        System.out.println();
+        System.out.println(
+                "ENTER para avanzar o escriba SALIR");
+
+        String entrada = sc.nextLine();
+
+        if (entrada.equalsIgnoreCase("SALIR")) {
+
+            posX = x;
+            posY = y;
+
+            ordenPausada =
+                    orden.getIdOrden();
+
+            System.out.println("Viaje pausado.");
+
+            return;
+        }
+
+        if (x < orden.getDestinoX()) {
+            x++;
+        } else if (x > orden.getDestinoX()) {
+            x--;
+        }
+
+        else if (y < orden.getDestinoY()) {
+            y++;
+        } else if (y > orden.getDestinoY()) {
+            y--;
+        }
+    }
+
+    mostrarMapa(
+            x,
+            y,
+            orden.getDestinoX(),
+            orden.getDestinoY());
+    
+    posX = 0;
+    posY = 0;
+    ordenPausada = null;
+
+    orden.setEstado("Entregada");
+    
+    agregarHistorial(
+        "Orden "
+        + orden.getIdOrden()
+        + " entregada correctamente.");
+
+    System.out.println(
+            "Entrega completada correctamente.");
 }
 }
