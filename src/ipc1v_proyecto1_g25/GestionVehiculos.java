@@ -302,4 +302,20 @@ public static void mostrarVehiculos(Vehiculo[] arreglo) {
         System.out.println("Error al generar el reporte HTML.");
     }
 }
+    public static void buscarVehiculoConsola() {
+    System.out.print("Ingrese ID del vehiculo: ");
+    String id = sc.nextLine();
+
+    Vehiculo v = buscarVehiculo(id);
+
+    if (v == null) {
+        System.out.println("Vehiculo no encontrado.");
+    } else {
+        System.out.println("ID: " + v.getId());
+        System.out.println("Marca: " + v.getMarca());
+        System.out.println("Modelo: " + v.getModelo());
+        System.out.println("Capacidad: " + v.getCapacidadMax());
+        System.out.println("Estado: " + v.getEstado());
+    }
+}
 }
