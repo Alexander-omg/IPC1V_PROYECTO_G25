@@ -208,6 +208,17 @@ fa68c37 Busqueda de orden por ID
 9957794 Proyecto NetBeans base y clase Orden
 fff54ed (origin/main, origin/HEAD, main) Initial commit
 
+## Aportes de Alexander Rodas
+4626c5b (origin/Alex) Integracion completa de vehiculos y ordenes
+475ae38 Merge branch 'luis' of https://github.com/Alexander-omg/IPC1V_PROYECTO_G25 into Alex
+ad9cd80 Modulo vehiculos finalizado
+410c493 Reporte HTML de flota implementado
+6ed8209 Carga masiva CSV implementada
+7b89333 CRUD de vehiculos completo
+2fbf30c Corregir submodulo accidental
+d43a562 Primer commit del proyecto
+fff54ed Initial commit
+
 ---
 
 ## Aportes de Alexander Rene Rodas
