@@ -207,7 +207,6 @@ fa68c37 Busqueda de orden por ID
 32b6c6c Avances de hoy en Orden y Main
 9957794 Proyecto NetBeans base y clase Orden
 fff54ed (origin/main, origin/HEAD, main) Initial commit
-
 ## Aportes de Alexander Rodas
 4626c5b (origin/Alex) Integracion completa de vehiculos y ordenes
 475ae38 Merge branch 'luis' of https://github.com/Alexander-omg/IPC1V_PROYECTO_G25 into Alex
