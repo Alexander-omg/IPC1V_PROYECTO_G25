@@ -220,18 +220,6 @@ fff54ed Initial commit
 
 ---
 
-## Aportes de Alexander Rene Rodas
-
-| Commit  | Descripción                            |
-| ------- | -------------------------------------- |
-| XXXXXXX | Implementación del módulo de vehículos |
-| XXXXXXX | Ordenamiento de vehículos              |
-| XXXXXXX | Carga masiva CSV                       |
-| XXXXXXX | Reportes HTML                          |
-| XXXXXXX | Integración final del sistema          |
-
----
-
 # Conclusiones
 
 El proyecto PonchiTruck permitió aplicar conceptos fundamentales de Programación Orientada a Objetos, manejo de arreglos estáticos, algoritmos de ordenamiento, validaciones y simulaciones dentro de un entorno logístico. La integración de vehículos y órdenes permitió desarrollar una solución funcional para la administración de operaciones de transporte.
