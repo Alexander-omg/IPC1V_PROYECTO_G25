@@ -4,6 +4,11 @@ package PROYECTO2.vista;
 import PROYECTO2.controlador.ControladorInvestigador;
 import PROYECTO2.modelo.Investigador;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.DefaultTableModel;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import javax.swing.JFileChooser;
 
 public class PanelAdministrador extends javax.swing.JFrame {
     
@@ -43,6 +48,9 @@ public class PanelAdministrador extends javax.swing.JFrame {
         btnModificar = new javax.swing.JButton();
         btnEliminar = new javax.swing.JButton();
         btnMostrar = new javax.swing.JButton();
+        btnCargarCSVInvestigadores = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tablaInvestigadores = new javax.swing.JTable();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
@@ -68,8 +76,26 @@ public class PanelAdministrador extends javax.swing.JFrame {
         btnModificar.addActionListener(this::btnModificarActionPerformed);
 
         btnEliminar.setText("Eliminar");
+        btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
         btnMostrar.setText("Mostrar");
+        btnMostrar.addActionListener(this::btnMostrarActionPerformed);
+
+        btnCargarCSVInvestigadores.setText("Cargar CSV");
+        btnCargarCSVInvestigadores.addActionListener(this::btnCargarCSVInvestigadoresActionPerformed);
+
+        tablaInvestigadores.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Codigo", "Nombre", "Género", "Experimentos"
+            }
+        ));
+        jScrollPane1.setViewportView(tablaInvestigadores);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -101,12 +127,13 @@ public class PanelAdministrador extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(btnModificar)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnEliminar)))
-                .addGap(0, 518, Short.MAX_VALUE))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(42, 42, 42)
-                .addComponent(btnMostrar)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(btnEliminar))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnMostrar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnCargarCSVInvestigadores))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(0, 245, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -135,8 +162,13 @@ public class PanelAdministrador extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnModificar)
                     .addComponent(btnEliminar))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
-                .addComponent(btnMostrar))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnMostrar)
+                    .addComponent(btnCargarCSVInvestigadores))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(25, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Investigadores", jPanel1);
@@ -149,7 +181,7 @@ public class PanelAdministrador extends javax.swing.JFrame {
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 206, Short.MAX_VALUE)
+            .addGap(0, 669, Short.MAX_VALUE)
         );
 
         jTabbedPane1.addTab("Muestras", jPanel2);
@@ -162,7 +194,7 @@ public class PanelAdministrador extends javax.swing.JFrame {
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 206, Short.MAX_VALUE)
+            .addGap(0, 669, Short.MAX_VALUE)
         );
 
         jTabbedPane1.addTab("Asignación", jPanel3);
@@ -175,7 +207,7 @@ public class PanelAdministrador extends javax.swing.JFrame {
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 206, Short.MAX_VALUE)
+            .addGap(0, 669, Short.MAX_VALUE)
         );
 
         jTabbedPane1.addTab("Patrones", jPanel4);
@@ -186,24 +218,23 @@ public class PanelAdministrador extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(26, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 697, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(24, 24, 24)
-                        .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 697, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(294, 294, 294)
+                        .addGap(270, 270, 270)
                         .addComponent(jLabel1)))
-                .addContainerGap(24, Short.MAX_VALUE))
+                .addGap(22, 22, 22))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(20, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 704, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(21, Short.MAX_VALUE))
         );
 
         pack();
@@ -252,7 +283,13 @@ if (controlador.agregarInvestigador(inv)) {
 
     private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
         // TODO add your handling code here:
-        String codigo = txtCodigo.getText();
+String codigo = txtCodigo.getText();
+
+if (codigo.isEmpty()) {
+    JOptionPane.showMessageDialog(this,
+            "Debe ingresar el código");
+    return;
+}
 
 Investigador inv = controlador.buscarInvestigador(codigo);
 
@@ -271,16 +308,12 @@ if (inv != null) {
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
         // TODO add your handling code here:
-        String codigo = txtCodigo.getText();
+String codigo = txtCodigo.getText();
 String nombre = txtNombre.getText();
 String genero = txtGenero.getText();
 String contrasena = String.valueOf(txtContraseña.getPassword());
 
-if (codigo.isEmpty() ||
-    nombre.isEmpty() ||
-    genero.isEmpty() ||
-    contrasena.isEmpty()) {
-
+if (codigo.isEmpty() || nombre.isEmpty() || genero.isEmpty() || contrasena.isEmpty()) {
     JOptionPane.showMessageDialog(this,
             "Debe llenar todos los campos");
     return;
@@ -295,6 +328,145 @@ if (controlador.modificarInvestigador(codigo, nombre, genero, contrasena)) {
 }
      
     }//GEN-LAST:event_btnModificarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        // TODO add your handling code here:
+String codigo = txtCodigo.getText();
+
+if (codigo.isEmpty()) {
+    JOptionPane.showMessageDialog(this,
+            "Debe ingresar el código");
+    return;
+}
+
+if (controlador.eliminarInvestigador(codigo)) {
+    JOptionPane.showMessageDialog(this,
+            "Investigador eliminado correctamente");
+
+    txtCodigo.setText("");
+    txtNombre.setText("");
+    txtGenero.setText("");
+    txtContraseña.setText("");
+
+} else {
+    JOptionPane.showMessageDialog(this,
+            "No existe un investigador con ese código");
+}
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnMostrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMostrarActionPerformed
+        // TODO add your handling code here:
+        
+        DefaultTableModel modelo =
+        (DefaultTableModel) tablaInvestigadores.getModel();
+
+modelo.setRowCount(0);
+
+for (Investigador inv : controlador.getInvestigadores()) {
+    Object[] fila = {
+        inv.getCodigo(),
+        inv.getNombre(),
+        inv.getGenero(),
+        inv.getExperimentos()
+    };
+
+    modelo.addRow(fila);
+}
+    }//GEN-LAST:event_btnMostrarActionPerformed
+
+    private void btnCargarCSVInvestigadoresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCargarCSVInvestigadoresActionPerformed
+        // TODO add your handling code here:
+        JFileChooser selector = new JFileChooser();
+
+int opcion = selector.showOpenDialog(this);
+
+if (opcion == JFileChooser.APPROVE_OPTION) {
+
+    String ruta = selector.getSelectedFile().getAbsolutePath();
+
+    try {
+        BufferedReader br = new BufferedReader(
+                new FileReader(ruta));
+
+        String linea;
+
+        while ((linea = br.readLine()) != null) {
+
+            String[] datos = linea.split(",");
+
+            String codigo = datos[0];
+            String nombre = datos[1];
+            String genero = datos[2];
+            String contrasena = datos[3];
+
+            Investigador inv = new Investigador(
+                    codigo,
+                    nombre,
+                    genero,
+                    contrasena
+            );
+
+            controlador.agregarInvestigador(inv);
+        }
+
+        br.close();
+
+        JOptionPane.showMessageDialog(this,
+                "Investigadores cargados correctamente");
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this,
+                "Error al leer el archivo");
+    }
+}
+        javax.swing.JFileChooser fileChooser = new javax.swing.JFileChooser();
+
+int seleccion = fileChooser.showOpenDialog(this);
+
+if (seleccion == javax.swing.JFileChooser.APPROVE_OPTION) {
+    java.io.File archivo = fileChooser.getSelectedFile();
+
+    try {
+        java.io.BufferedReader br = new java.io.BufferedReader(
+                new java.io.FileReader(archivo)
+        );
+
+        String linea;
+        int contador = 0;
+
+        br.readLine(); // saltar encabezado
+
+        while ((linea = br.readLine()) != null) {
+            String[] datos = linea.split(",");
+
+            String codigo = datos[0].trim();
+            String nombre = datos[1].trim();
+            String genero = datos[2].trim();
+            String contrasena = datos[4].trim();
+
+            Investigador inv = new Investigador(
+                    codigo,
+                    nombre,
+                    genero,
+                    contrasena
+            );
+
+            if (controlador.agregarInvestigador(inv)) {
+                contador++;
+            }
+        }
+
+        br.close();
+
+        JOptionPane.showMessageDialog(this,
+                "Investigadores cargados: " + contador);
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this,
+                "Error al cargar el archivo CSV");
+    }
+}
+    }//GEN-LAST:event_btnCargarCSVInvestigadoresActionPerformed
 
     /**
      * @param args the command line arguments
@@ -324,6 +496,7 @@ if (controlador.modificarInvestigador(codigo, nombre, genero, contrasena)) {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAgregar;
     private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnCargarCSVInvestigadores;
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnModificar;
     private javax.swing.JButton btnMostrar;
@@ -336,7 +509,9 @@ if (controlador.modificarInvestigador(codigo, nombre, genero, contrasena)) {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTabbedPane jTabbedPane1;
+    private javax.swing.JTable tablaInvestigadores;
     private javax.swing.JTextField txtCodigo;
     private javax.swing.JPasswordField txtContraseña;
     private javax.swing.JTextField txtGenero;
