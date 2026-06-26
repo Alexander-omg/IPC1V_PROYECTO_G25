@@ -11,11 +11,15 @@ import java.io.FileReader;
 import javax.swing.JFileChooser;
 import PROYECTO2.util.Serializador;
 import java.util.ArrayList;
+import PROYECTO2.controlador.ControladorMuestra;
+import PROYECTO2.modelo.Muestra;
 
 public class PanelAdministrador extends javax.swing.JFrame {
     
     private ControladorInvestigador controlador =
         new ControladorInvestigador();
+    private ControladorMuestra controladorMuestra =
+        new ControladorMuestra();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PanelAdministrador.class.getName());
 
@@ -56,6 +60,21 @@ public class PanelAdministrador extends javax.swing.JFrame {
         btnGuardarDatos = new javax.swing.JButton();
         btnCargarDatos = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
+        lblCodigoMuestra = new javax.swing.JLabel();
+        lblDescripcionMuestra = new javax.swing.JLabel();
+        lblPatronMuestra = new javax.swing.JLabel();
+        btnAgregarMuestra = new javax.swing.JButton();
+        btnBuscarMuestra = new javax.swing.JButton();
+        btnModificarMuestra = new javax.swing.JButton();
+        btnEliminarMuestra = new javax.swing.JButton();
+        btnMostrarMuestras = new javax.swing.JButton();
+        btnCargarCSVMuestras = new javax.swing.JButton();
+        btnGenerarHTMLMuestra = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tablaMuestras = new javax.swing.JTable();
+        txtCodigoMuestra = new javax.swing.JTextField();
+        txtDescripcionMuestra = new javax.swing.JTextField();
+        txtPatronMuestra = new javax.swing.JTextField();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -190,15 +209,110 @@ public class PanelAdministrador extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Investigadores", jPanel1);
 
+        lblCodigoMuestra.setText("Código");
+
+        lblDescripcionMuestra.setText("Descripción");
+
+        lblPatronMuestra.setText("Patrón");
+
+        btnAgregarMuestra.setText("Agregar");
+        btnAgregarMuestra.addActionListener(this::btnAgregarMuestraActionPerformed);
+
+        btnBuscarMuestra.setText("Buscar");
+        btnBuscarMuestra.addActionListener(this::btnBuscarMuestraActionPerformed);
+
+        btnModificarMuestra.setText("Modificar");
+
+        btnEliminarMuestra.setText("Eliminar");
+
+        btnMostrarMuestras.setText("Mostrar");
+        btnMostrarMuestras.addActionListener(this::btnMostrarMuestrasActionPerformed);
+
+        btnCargarCSVMuestras.setText("Cargar CSV");
+
+        btnGenerarHTMLMuestra.setText("Generar HTML");
+
+        tablaMuestras.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Código", "Descripción", "Estado"
+            }
+        ));
+        jScrollPane2.setViewportView(tablaMuestras);
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 697, Short.MAX_VALUE)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(lblPatronMuestra)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtPatronMuestra, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(btnAgregarMuestra)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnBuscarMuestra)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnModificarMuestra)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnEliminarMuestra))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(btnMostrarMuestras)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnCargarCSVMuestras)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnGenerarHTMLMuestra))
+                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
+                            .addComponent(lblCodigoMuestra)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(txtCodigoMuestra))
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
+                            .addComponent(lblDescripcionMuestra)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(txtDescripcionMuestra, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 245, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 669, Short.MAX_VALUE)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblCodigoMuestra)
+                    .addComponent(txtCodigoMuestra, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblDescripcionMuestra)
+                    .addComponent(txtDescripcionMuestra, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblPatronMuestra)
+                    .addComponent(txtPatronMuestra, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAgregarMuestra)
+                    .addComponent(btnBuscarMuestra)
+                    .addComponent(btnModificarMuestra)
+                    .addComponent(btnEliminarMuestra))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnMostrarMuestras)
+                    .addComponent(btnCargarCSVMuestras)
+                    .addComponent(btnGenerarHTMLMuestra))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(94, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Muestras", jPanel2);
@@ -346,6 +460,22 @@ if (controlador.modificarInvestigador(codigo, nombre, genero, contrasena)) {
      
     }//GEN-LAST:event_btnModificarActionPerformed
 
+    private String matrizATexto(int[][] matriz) {
+    String texto = "";
+
+    for (int i = 0; i < matriz.length; i++) {
+        for (int j = 0; j < matriz[i].length; j++) {
+            texto += matriz[i][j];
+
+            if (!(i == matriz.length - 1 && j == matriz[i].length - 1)) {
+                texto += ";";
+            }
+        }
+    }
+
+    return texto;
+}
+    
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
         // TODO add your handling code here:
 String codigo = txtCodigo.getText();
@@ -516,6 +646,97 @@ if (lista != null) {
 }
     }//GEN-LAST:event_btnCargarDatosActionPerformed
 
+    private void btnAgregarMuestraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarMuestraActionPerformed
+        // TODO add your handling code here:
+        String codigo = txtCodigoMuestra.getText();
+String descripcion = txtDescripcionMuestra.getText();
+String patronTexto = txtPatronMuestra.getText();
+
+if (codigo.isEmpty() || descripcion.isEmpty() || patronTexto.isEmpty()) {
+    JOptionPane.showMessageDialog(this,
+            "Debe llenar todos los campos");
+    return;
+}
+
+String[] valores = patronTexto.split(";");
+
+int tamanio = (int) Math.sqrt(valores.length);
+
+if (tamanio * tamanio != valores.length) {
+    JOptionPane.showMessageDialog(this,
+            "El patrón debe formar una matriz cuadrada");
+    return;
+}
+
+int[][] patron = new int[tamanio][tamanio];
+
+int contador = 0;
+
+for (int i = 0; i < tamanio; i++) {
+    for (int j = 0; j < tamanio; j++) {
+        patron[i][j] = Integer.parseInt(valores[contador].trim());
+        contador++;
+    }
+}
+
+Muestra muestra = new Muestra(codigo, descripcion, patron);
+
+if (controladorMuestra.agregarMuestra(muestra)) {
+    JOptionPane.showMessageDialog(this,
+            "Muestra agregada correctamente");
+
+    txtCodigoMuestra.setText("");
+    txtDescripcionMuestra.setText("");
+    txtPatronMuestra.setText("");
+
+} else {
+    JOptionPane.showMessageDialog(this,
+            "Ya existe una muestra con ese código");
+}
+    }//GEN-LAST:event_btnAgregarMuestraActionPerformed
+
+    private void btnMostrarMuestrasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMostrarMuestrasActionPerformed
+        // TODO add your handling code here:
+        DefaultTableModel modelo =
+        (DefaultTableModel) tablaMuestras.getModel();
+
+modelo.setRowCount(0);
+
+for (Muestra m : controladorMuestra.getMuestras()) {
+    Object[] fila = {
+        m.getCodigo(),
+        m.getDescripcion(),
+        m.getEstado()
+    };
+
+    modelo.addRow(fila);
+}
+    }//GEN-LAST:event_btnMostrarMuestrasActionPerformed
+
+    private void btnBuscarMuestraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarMuestraActionPerformed
+        // TODO add your handling code here:
+String codigo = txtCodigoMuestra.getText();
+
+if (codigo.isEmpty()) {
+    JOptionPane.showMessageDialog(this,
+            "Debe ingresar el código de la muestra");
+    return;
+}
+
+Muestra muestra = controladorMuestra.buscarMuestra(codigo);
+
+if (muestra != null) {
+    txtDescripcionMuestra.setText(muestra.getDescripcion());
+    txtPatronMuestra.setText(matrizATexto(muestra.getPatron()));
+
+    JOptionPane.showMessageDialog(this,
+            "Muestra encontrada");
+} else {
+    JOptionPane.showMessageDialog(this,
+            "No existe una muestra con ese código");
+}
+    }//GEN-LAST:event_btnBuscarMuestraActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -543,13 +764,20 @@ if (lista != null) {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAgregar;
+    private javax.swing.JButton btnAgregarMuestra;
     private javax.swing.JButton btnBuscar;
+    private javax.swing.JButton btnBuscarMuestra;
     private javax.swing.JButton btnCargarCSVInvestigadores;
+    private javax.swing.JButton btnCargarCSVMuestras;
     private javax.swing.JButton btnCargarDatos;
     private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnEliminarMuestra;
+    private javax.swing.JButton btnGenerarHTMLMuestra;
     private javax.swing.JButton btnGuardarDatos;
     private javax.swing.JButton btnModificar;
+    private javax.swing.JButton btnModificarMuestra;
     private javax.swing.JButton btnMostrar;
+    private javax.swing.JButton btnMostrarMuestras;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -560,11 +788,19 @@ if (lista != null) {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTabbedPane jTabbedPane1;
+    private javax.swing.JLabel lblCodigoMuestra;
+    private javax.swing.JLabel lblDescripcionMuestra;
+    private javax.swing.JLabel lblPatronMuestra;
     private javax.swing.JTable tablaInvestigadores;
+    private javax.swing.JTable tablaMuestras;
     private javax.swing.JTextField txtCodigo;
+    private javax.swing.JTextField txtCodigoMuestra;
     private javax.swing.JPasswordField txtContraseña;
+    private javax.swing.JTextField txtDescripcionMuestra;
     private javax.swing.JTextField txtGenero;
     private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txtPatronMuestra;
     // End of variables declaration//GEN-END:variables
 }
