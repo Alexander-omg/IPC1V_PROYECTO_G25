@@ -313,6 +313,10 @@
                               <Component id="btnCargarCSVMuestras" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="btnGenerarHTMLMuestra" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="btnGuardarMuestras" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="btnCargarMuestras" min="-2" max="-2" attributes="0"/>
                           </Group>
                           <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
@@ -327,11 +331,11 @@
                               </Group>
                           </Group>
                       </Group>
-                      <EmptySpace max="32767" attributes="0"/>
+                      <EmptySpace pref="160" max="32767" attributes="0"/>
                   </Group>
-                  <Group type="102" alignment="0" attributes="0">
+                  <Group type="102" attributes="0">
                       <Component id="jScrollPane2" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="0" pref="245" max="32767" attributes="0"/>
+                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -365,6 +369,8 @@
                           <Component id="btnMostrarMuestras" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="btnCargarCSVMuestras" alignment="3" min="-2" max="-2" attributes="0"/>
                           <Component id="btnGenerarHTMLMuestra" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnGuardarMuestras" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnCargarMuestras" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="jScrollPane2" min="-2" max="-2" attributes="0"/>
@@ -409,11 +415,17 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Modificar"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnModificarMuestraActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnEliminarMuestra">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Eliminar"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEliminarMuestraActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnMostrarMuestras">
               <Properties>
@@ -427,11 +439,17 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Cargar CSV"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCargarCSVMuestrasActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="btnGenerarHTMLMuestra">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Generar HTML"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGenerarHTMLMuestraActionPerformed"/>
+              </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="jScrollPane2">
               <AuxValues>
@@ -458,6 +476,22 @@
             <Component class="javax.swing.JTextField" name="txtDescripcionMuestra">
             </Component>
             <Component class="javax.swing.JTextField" name="txtPatronMuestra">
+            </Component>
+            <Component class="javax.swing.JButton" name="btnGuardarMuestras">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Guardar Muestras"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGuardarMuestrasActionPerformed"/>
+              </Events>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnCargarMuestras">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Cargar Muestras"/>
+              </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnCargarMuestrasActionPerformed"/>
+              </Events>
             </Component>
           </SubComponents>
         </Container>

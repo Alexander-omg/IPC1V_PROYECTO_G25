@@ -4,6 +4,11 @@
  */
 package PROYECTO2.vista;
 import javax.swing.JOptionPane;
+import PROYECTO2.modelo.Investigador;
+import PROYECTO2.util.Serializador;
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+
 public class Login extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
@@ -86,19 +91,42 @@ public class Login extends javax.swing.JFrame {
 
     private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
 
-    String codigo = txtCodigo.getText();
-    String contra = String.valueOf(txtContrasena.getPassword());
+String codigo = txtCodigo.getText();
+String contra = String.valueOf(txtContrasena.getPassword());
 
 if (codigo.equals("admin") && contra.equals("admin")) {
 
     PanelAdministrador admin = new PanelAdministrador();
     admin.setVisible(true);
-
     this.dispose();
 
 } else {
-    JOptionPane.showMessageDialog(this,
-            "Usuario o contraseña incorrectos");
+
+    ArrayList<Investigador> investigadores =
+            (ArrayList<Investigador>)
+            Serializador.cargarObjeto("investigadores.bin");
+
+    boolean encontrado = false;
+
+    if (investigadores != null) {
+        for (Investigador inv : investigadores) {
+            if (inv.getCodigo().equals(codigo)
+                    && inv.getContrasena().equals(contra)) {
+
+                PanelInvestigador panel = new PanelInvestigador();
+                panel.setVisible(true);
+                this.dispose();
+
+                encontrado = true;
+                break;
+            }
+        }
+    }
+
+    if (!encontrado) {
+        JOptionPane.showMessageDialog(this,
+                "Usuario o contraseña incorrectos");
+    }
 }
 
     }//GEN-LAST:event_btnIngresarActionPerformed

@@ -75,6 +75,8 @@ public class PanelAdministrador extends javax.swing.JFrame {
         txtCodigoMuestra = new javax.swing.JTextField();
         txtDescripcionMuestra = new javax.swing.JTextField();
         txtPatronMuestra = new javax.swing.JTextField();
+        btnGuardarMuestras = new javax.swing.JButton();
+        btnCargarMuestras = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -222,15 +224,19 @@ public class PanelAdministrador extends javax.swing.JFrame {
         btnBuscarMuestra.addActionListener(this::btnBuscarMuestraActionPerformed);
 
         btnModificarMuestra.setText("Modificar");
+        btnModificarMuestra.addActionListener(this::btnModificarMuestraActionPerformed);
 
         btnEliminarMuestra.setText("Eliminar");
+        btnEliminarMuestra.addActionListener(this::btnEliminarMuestraActionPerformed);
 
         btnMostrarMuestras.setText("Mostrar");
         btnMostrarMuestras.addActionListener(this::btnMostrarMuestrasActionPerformed);
 
         btnCargarCSVMuestras.setText("Cargar CSV");
+        btnCargarCSVMuestras.addActionListener(this::btnCargarCSVMuestrasActionPerformed);
 
         btnGenerarHTMLMuestra.setText("Generar HTML");
+        btnGenerarHTMLMuestra.addActionListener(this::btnGenerarHTMLMuestraActionPerformed);
 
         tablaMuestras.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -244,6 +250,12 @@ public class PanelAdministrador extends javax.swing.JFrame {
             }
         ));
         jScrollPane2.setViewportView(tablaMuestras);
+
+        btnGuardarMuestras.setText("Guardar Muestras");
+        btnGuardarMuestras.addActionListener(this::btnGuardarMuestrasActionPerformed);
+
+        btnCargarMuestras.setText("Cargar Muestras");
+        btnCargarMuestras.addActionListener(this::btnCargarMuestrasActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -269,7 +281,11 @@ public class PanelAdministrador extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnCargarCSVMuestras)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnGenerarHTMLMuestra))
+                        .addComponent(btnGenerarHTMLMuestra)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnGuardarMuestras)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnCargarMuestras))
                     .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
                             .addComponent(lblCodigoMuestra)
@@ -279,10 +295,10 @@ public class PanelAdministrador extends javax.swing.JFrame {
                             .addComponent(lblDescripcionMuestra)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                             .addComponent(txtDescripcionMuestra, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(160, Short.MAX_VALUE))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 245, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -309,7 +325,9 @@ public class PanelAdministrador extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnMostrarMuestras)
                     .addComponent(btnCargarCSVMuestras)
-                    .addComponent(btnGenerarHTMLMuestra))
+                    .addComponent(btnGenerarHTMLMuestra)
+                    .addComponent(btnGuardarMuestras)
+                    .addComponent(btnCargarMuestras))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(94, Short.MAX_VALUE))
@@ -737,6 +755,235 @@ if (muestra != null) {
 }
     }//GEN-LAST:event_btnBuscarMuestraActionPerformed
 
+    private void btnModificarMuestraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarMuestraActionPerformed
+        // TODO add your handling code here:
+        String codigo = txtCodigoMuestra.getText();
+String descripcion = txtDescripcionMuestra.getText();
+String patronTexto = txtPatronMuestra.getText();
+
+if (codigo.isEmpty() ||
+    descripcion.isEmpty() ||
+    patronTexto.isEmpty()) {
+
+    JOptionPane.showMessageDialog(this,
+            "Debe llenar todos los campos");
+    return;
+}
+
+String[] valores = patronTexto.split(";");
+
+int tamanio = (int) Math.sqrt(valores.length);
+
+if (tamanio * tamanio != valores.length) {
+    JOptionPane.showMessageDialog(this,
+            "El patrón debe formar una matriz cuadrada");
+    return;
+}
+
+int[][] patron = new int[tamanio][tamanio];
+
+int contador = 0;
+
+for (int i = 0; i < tamanio; i++) {
+    for (int j = 0; j < tamanio; j++) {
+        patron[i][j] = Integer.parseInt(valores[contador].trim());
+        contador++;
+    }
+}
+
+if (controladorMuestra.modificarMuestra(
+        codigo,
+        descripcion,
+        patron)) {
+
+    JOptionPane.showMessageDialog(this,
+            "Muestra modificada correctamente");
+
+} else {
+    JOptionPane.showMessageDialog(this,
+            "No existe una muestra con ese código");
+}
+    }//GEN-LAST:event_btnModificarMuestraActionPerformed
+
+    private void btnEliminarMuestraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarMuestraActionPerformed
+        // TODO add your handling code here:
+        String codigo = txtCodigoMuestra.getText();
+
+if (codigo.isEmpty()) {
+    JOptionPane.showMessageDialog(this,
+            "Debe ingresar el código de la muestra");
+    return;
+}
+
+if (controladorMuestra.eliminarMuestra(codigo)) {
+
+    JOptionPane.showMessageDialog(this,
+            "Muestra eliminada correctamente");
+
+    txtCodigoMuestra.setText("");
+    txtDescripcionMuestra.setText("");
+    txtPatronMuestra.setText("");
+
+} else {
+
+    JOptionPane.showMessageDialog(this,
+            "No existe una muestra con ese código");
+}
+    }//GEN-LAST:event_btnEliminarMuestraActionPerformed
+
+    private void btnCargarCSVMuestrasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCargarCSVMuestrasActionPerformed
+        // TODO add your handling code here:
+        JFileChooser selector = new JFileChooser();
+
+int opcion = selector.showOpenDialog(this);
+
+if (opcion == JFileChooser.APPROVE_OPTION) {
+
+    String ruta = selector.getSelectedFile().getAbsolutePath();
+
+    try {
+        BufferedReader br = new BufferedReader(new FileReader(ruta));
+
+        String linea;
+        int contadorCargadas = 0;
+
+        while ((linea = br.readLine()) != null) {
+
+            String[] datos = linea.split(",");
+
+            String codigo = datos[0].trim();
+            String descripcion = datos[1].trim();
+            String patronTexto = datos[2].trim();
+
+            String[] valores = patronTexto.split(";");
+
+            int tamanio = (int) Math.sqrt(valores.length);
+
+            if (tamanio * tamanio != valores.length) {
+                continue;
+            }
+
+            int[][] patron = new int[tamanio][tamanio];
+
+            int contador = 0;
+
+            for (int i = 0; i < tamanio; i++) {
+                for (int j = 0; j < tamanio; j++) {
+                    patron[i][j] = Integer.parseInt(valores[contador].trim());
+                    contador++;
+                }
+            }
+
+            Muestra muestra = new Muestra(codigo, descripcion, patron);
+
+            if (controladorMuestra.agregarMuestra(muestra)) {
+                contadorCargadas++;
+            }
+        }
+
+        br.close();
+
+        JOptionPane.showMessageDialog(this,
+                "Muestras cargadas correctamente: " + contadorCargadas);
+
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this,
+                "Error al leer el archivo CSV");
+    }
+}
+    }//GEN-LAST:event_btnCargarCSVMuestrasActionPerformed
+
+    private void btnGenerarHTMLMuestraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarHTMLMuestraActionPerformed
+        // TODO add your handling code here:
+        String codigo = txtCodigoMuestra.getText();
+
+if (codigo.isEmpty()) {
+    JOptionPane.showMessageDialog(this,
+            "Debe ingresar el código de la muestra");
+    return;
+}
+
+Muestra muestra = controladorMuestra.buscarMuestra(codigo);
+
+if (muestra == null) {
+    JOptionPane.showMessageDialog(this,
+            "No existe una muestra con ese código");
+    return;
+}
+
+try {
+    java.io.FileWriter archivo = new java.io.FileWriter(
+            "Muestra_" + muestra.getCodigo() + ".html"
+    );
+
+    archivo.write("<html>");
+    archivo.write("<head><title>Muestra " + muestra.getCodigo() + "</title></head>");
+    archivo.write("<body>");
+
+    archivo.write("<h1>Muestra " + muestra.getCodigo() + "</h1>");
+    archivo.write("<p><b>Descripción:</b> " + muestra.getDescripcion() + "</p>");
+    archivo.write("<p><b>Estado:</b> " + muestra.getEstado() + "</p>");
+
+    archivo.write("<table border='1' cellpadding='10'>");
+
+    int[][] matriz = muestra.getPatron();
+
+    for (int i = 0; i < matriz.length; i++) {
+        archivo.write("<tr>");
+
+        for (int j = 0; j < matriz[i].length; j++) {
+            archivo.write("<td>" + matriz[i][j] + "</td>");
+        }
+
+        archivo.write("</tr>");
+    }
+
+    archivo.write("</table>");
+    archivo.write("</body>");
+    archivo.write("</html>");
+
+    archivo.close();
+
+    JOptionPane.showMessageDialog(this,
+            "HTML generado correctamente");
+
+} catch (Exception e) {
+    JOptionPane.showMessageDialog(this,
+            "Error al generar el HTML");
+}
+    }//GEN-LAST:event_btnGenerarHTMLMuestraActionPerformed
+
+    private void btnGuardarMuestrasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarMuestrasActionPerformed
+        // TODO add your handling code here:
+        Serializador.guardarObjeto(
+        "muestras.bin",
+        controladorMuestra.getMuestras()
+);
+
+JOptionPane.showMessageDialog(this,
+        "Muestras guardadas correctamente");
+    }//GEN-LAST:event_btnGuardarMuestrasActionPerformed
+
+    private void btnCargarMuestrasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCargarMuestrasActionPerformed
+        // TODO add your handling code here:
+        ArrayList<Muestra> lista =
+        (ArrayList<Muestra>)
+        Serializador.cargarObjeto("muestras.bin");
+
+if (lista != null) {
+
+    controladorMuestra.getMuestras().clear();
+    controladorMuestra.getMuestras().addAll(lista);
+
+    JOptionPane.showMessageDialog(this,
+            "Muestras cargadas correctamente");
+
+} else {
+    JOptionPane.showMessageDialog(this,
+            "No existe un archivo de muestras");
+}
+    }//GEN-LAST:event_btnCargarMuestrasActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -770,10 +1017,12 @@ if (muestra != null) {
     private javax.swing.JButton btnCargarCSVInvestigadores;
     private javax.swing.JButton btnCargarCSVMuestras;
     private javax.swing.JButton btnCargarDatos;
+    private javax.swing.JButton btnCargarMuestras;
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnEliminarMuestra;
     private javax.swing.JButton btnGenerarHTMLMuestra;
     private javax.swing.JButton btnGuardarDatos;
+    private javax.swing.JButton btnGuardarMuestras;
     private javax.swing.JButton btnModificar;
     private javax.swing.JButton btnModificarMuestra;
     private javax.swing.JButton btnMostrar;
