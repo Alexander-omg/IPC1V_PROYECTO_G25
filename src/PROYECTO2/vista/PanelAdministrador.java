@@ -9,6 +9,8 @@ import javax.swing.table.DefaultTableModel;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import javax.swing.JFileChooser;
+import PROYECTO2.util.Serializador;
+import java.util.ArrayList;
 
 public class PanelAdministrador extends javax.swing.JFrame {
     
@@ -51,6 +53,8 @@ public class PanelAdministrador extends javax.swing.JFrame {
         btnCargarCSVInvestigadores = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tablaInvestigadores = new javax.swing.JTable();
+        btnGuardarDatos = new javax.swing.JButton();
+        btnCargarDatos = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
@@ -97,6 +101,13 @@ public class PanelAdministrador extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tablaInvestigadores);
 
+        btnGuardarDatos.setText("Guardar Datos");
+        btnGuardarDatos.addActionListener(this::btnGuardarDatosActionPerformed);
+
+        btnCargarDatos.setText("Cargar Datos");
+        btnCargarDatos.setToolTipText("");
+        btnCargarDatos.addActionListener(this::btnCargarDatosActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -123,11 +134,15 @@ public class PanelAdministrador extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(btnAgregar)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnBuscar))
+                        .addComponent(btnBuscar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnGuardarDatos))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(btnModificar)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnEliminar))
+                        .addComponent(btnEliminar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnCargarDatos))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(btnMostrar)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -157,11 +172,13 @@ public class PanelAdministrador extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAgregar)
-                    .addComponent(btnBuscar))
+                    .addComponent(btnBuscar)
+                    .addComponent(btnGuardarDatos))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnModificar)
-                    .addComponent(btnEliminar))
+                    .addComponent(btnEliminar)
+                    .addComponent(btnCargarDatos))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnMostrar)
@@ -468,6 +485,37 @@ if (seleccion == javax.swing.JFileChooser.APPROVE_OPTION) {
 }
     }//GEN-LAST:event_btnCargarCSVInvestigadoresActionPerformed
 
+    private void btnGuardarDatosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarDatosActionPerformed
+        // TODO add your handling code here:
+        Serializador.guardarObjeto(
+        "investigadores.bin",
+        controlador.getInvestigadores()
+);
+
+JOptionPane.showMessageDialog(this,
+        "Datos guardados correctamente");
+    }//GEN-LAST:event_btnGuardarDatosActionPerformed
+
+    private void btnCargarDatosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCargarDatosActionPerformed
+        // TODO add your handling code here:
+        ArrayList<Investigador> lista =
+        (ArrayList<Investigador>)
+        Serializador.cargarObjeto("investigadores.bin");
+
+if (lista != null) {
+
+    controlador.getInvestigadores().clear();
+    controlador.getInvestigadores().addAll(lista);
+
+    JOptionPane.showMessageDialog(this,
+            "Datos cargados correctamente");
+
+} else {
+    JOptionPane.showMessageDialog(this,
+            "No existe un archivo de datos");
+}
+    }//GEN-LAST:event_btnCargarDatosActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -497,7 +545,9 @@ if (seleccion == javax.swing.JFileChooser.APPROVE_OPTION) {
     private javax.swing.JButton btnAgregar;
     private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnCargarCSVInvestigadores;
+    private javax.swing.JButton btnCargarDatos;
     private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnGuardarDatos;
     private javax.swing.JButton btnModificar;
     private javax.swing.JButton btnMostrar;
     private javax.swing.JLabel jLabel1;
