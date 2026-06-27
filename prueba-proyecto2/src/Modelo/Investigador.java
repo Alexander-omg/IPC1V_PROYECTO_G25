@@ -2,7 +2,7 @@ package Modelo;
 
 import java.io.Serializable;
 
-public class Modelo implements Serializable {
+public class Investigador implements Serializable {
 
     private String codigo;
     private String nombre;
@@ -10,7 +10,7 @@ public class Modelo implements Serializable {
     private String password;
     private int experimentos;
 
-    public Modelo(String codigo, String nombre,
+    public Investigador(String codigo, String nombre,
                         String genero, String password) {
         this.codigo = codigo;
         this.nombre = nombre;
