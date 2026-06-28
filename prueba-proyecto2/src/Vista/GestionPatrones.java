@@ -83,12 +83,32 @@ public class GestionPatrones extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTextArea1);
 
         jButton1.setText("Agregar");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
 
         jButton2.setText("Eliminar");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
 
         jButton3.setText("Generar HTML");
+        jButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton3ActionPerformed(evt);
+            }
+        });
 
         jButton4.setText("Carga CSV");
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -159,6 +179,357 @@ public class GestionPatrones extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>                        
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {
+        try {
+            String codigo = jTextField1.getText().trim();
+            String nombre = jTextField2.getText().trim();
+            String textoMatriz = jTextArea1.getText().trim();
+
+            if (codigo.isEmpty() || nombre.isEmpty() || textoMatriz.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Debe completar código, nombre y matriz.",
+                    "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            if (controlador.existeCodigo(codigo)) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "El código ya existe en el sistema.",
+                    "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            int[][] matriz = parsearMatriz(textoMatriz);
+
+            Patron patron = new Patron(codigo, nombre, matriz);
+            controlador.agregarPatron(patron);
+
+            modeloTabla.addRow(new Object[]{codigo, nombre});
+
+            jTextField1.setText("");
+            jTextField2.setText("");
+            jTextArea1.setText("");
+
+        } catch (IllegalArgumentException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Matriz inválida: " + ex.getMessage(),
+                "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        } catch (Exception ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Ocurrió un error inesperado: " + ex.getMessage(),
+                "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    /**
+     * Convierte el texto del JTextArea (una fila por línea, valores
+     * separados por espacios) en una matriz de enteros N x N.
+     */
+    private int[][] parsearMatriz(String texto) {
+        String[] lineas = texto.split("\\r?\\n");
+        java.util.List<String> lineasValidas = new java.util.ArrayList<>();
+        for (String linea : lineas) {
+            if (!linea.trim().isEmpty()) {
+                lineasValidas.add(linea.trim());
+            }
+        }
+
+        int n = lineasValidas.size();
+        if (n == 0) {
+            throw new IllegalArgumentException("La matriz está vacía.");
+        }
+
+        int[][] matriz = new int[n][n];
+
+        for (int i = 0; i < n; i++) {
+            String[] valores = lineasValidas.get(i).split("\\s+");
+            if (valores.length != n) {
+                throw new IllegalArgumentException(
+                    "La fila " + (i + 1) + " tiene " + valores.length
+                    + " valores, pero se esperaban " + n
+                    + " (la matriz debe ser cuadrada).");
+            }
+            for (int j = 0; j < n; j++) {
+                try {
+                    matriz[i][j] = Integer.parseInt(valores[j]);
+                } catch (NumberFormatException nfe) {
+                    throw new IllegalArgumentException(
+                        "El valor '" + valores[j] + "' (fila " + (i + 1)
+                        + ", columna " + (j + 1) + ") no es un número entero.");
+                }
+            }
+        }
+        return matriz;
+    }
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {
+        String codigo = jTextField1.getText().trim();
+
+        if (codigo.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Debe ingresar el código del patrón a eliminar.",
+                "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        Modelo.Patron patron = controlador.buscarPorCodigo(codigo);
+        if (patron == null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "No se encontró ningún patrón con el código '" + codigo + "'.",
+                "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        int respuesta = javax.swing.JOptionPane.showConfirmDialog(this,
+            "¿Seguro que desea eliminar el patrón '" + patron.getCodigo()
+            + " - " + patron.getNombre() + "'?",
+            "Confirmar eliminación",
+            javax.swing.JOptionPane.YES_NO_OPTION);
+
+        if (respuesta != javax.swing.JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        controlador.eliminarPatron(codigo);
+        eliminarFilaDeTabla(codigo);
+
+        jTextField1.setText("");
+        jTextField2.setText("");
+        jTextArea1.setText("");
+    }
+
+    /**
+     * Busca en modeloTabla la fila cuyo código (columna 0) coincide
+     * y la elimina.
+     */
+    private void eliminarFilaDeTabla(String codigo) {
+        for (int i = 0; i < modeloTabla.getRowCount(); i++) {
+            Object valorCelda = modeloTabla.getValueAt(i, 0);
+            if (valorCelda != null && valorCelda.toString().equalsIgnoreCase(codigo)) {
+                modeloTabla.removeRow(i);
+                break;
+            }
+        }
+    }
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {
+        String codigo = jTextField1.getText().trim();
+
+        if (codigo.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Debe ingresar el código del patrón a generar en HTML.",
+                "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        Patron patron = controlador.buscarPorCodigo(codigo);
+        if (patron == null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "No se encontró ningún patrón con el código '" + codigo + "'.",
+                "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        try {
+            String rutaArchivo = generarHtmlPatron(patron);
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Archivo generado correctamente:\n" + rutaArchivo,
+                "Éxito", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        } catch (java.io.IOException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Ocurrió un error al generar el archivo HTML: " + ex.getMessage(),
+                "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    /**
+     * Genera el archivo Patron_<<codigo>>.html con la tabla de la matriz
+     * del patrón, en la raíz del proyecto. Devuelve la ruta absoluta
+     * del archivo creado.
+     */
+    private String generarHtmlPatron(Patron patron) throws java.io.IOException {
+        String nombreArchivo = "Patron_" + patron.getCodigo() + ".html";
+        String rutaBase = System.getProperty("user.dir");
+        java.io.File archivo = new java.io.File(rutaBase, nombreArchivo);
+
+        int[][] matriz = patron.getMatriz();
+
+        StringBuilder html = new StringBuilder();
+        html.append("<!DOCTYPE html>\n<html>\n<head>\n");
+        html.append("<meta charset=\"UTF-8\">\n");
+        html.append("<title>Patrón ").append(patron.getCodigo()).append("</title>\n");
+        html.append("<style>\n");
+        html.append("table { border-collapse: collapse; }\n");
+        html.append("td { border: 1px solid #333; width: 30px; height: 30px; text-align: center; }\n");
+        html.append("</style>\n</head>\n<body>\n");
+        html.append("<h2>Patrón: ").append(patron.getCodigo())
+            .append(" - ").append(patron.getNombre()).append("</h2>\n");
+        html.append("<table>\n");
+
+        for (int[] fila : matriz) {
+            html.append("<tr>\n");
+            for (int valor : fila) {
+                html.append("<td>").append(valor).append("</td>\n");
+            }
+            html.append("</tr>\n");
+        }
+
+        html.append("</table>\n</body>\n</html>");
+
+        try (java.io.FileWriter writer = new java.io.FileWriter(archivo)) {
+            writer.write(html.toString());
+        }
+
+        return archivo.getAbsolutePath();
+    }
+
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {
+        javax.swing.JFileChooser selector = new javax.swing.JFileChooser();
+        selector.setDialogTitle("Seleccionar archivo CSV de patrones");
+        selector.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
+            "Archivos CSV", "csv"));
+
+        int resultado = selector.showOpenDialog(this);
+        if (resultado != javax.swing.JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        java.io.File archivo = selector.getSelectedFile();
+        java.util.List<String> errores = new java.util.ArrayList<>();
+        int agregados = 0;
+        int numeroLinea = 0;
+
+        try (java.io.BufferedReader br = new java.io.BufferedReader(
+                new java.io.FileReader(archivo))) {
+
+            String linea;
+            boolean primeraLinea = true;
+
+            while ((linea = br.readLine()) != null) {
+                numeroLinea++;
+                linea = linea.trim();
+
+                if (linea.isEmpty()) {
+                    continue;
+                }
+
+                // La primera línea no vacía se considera siempre el
+                // encabezado (codigo,nombre,patron) y se descarta.
+                if (primeraLinea) {
+                    primeraLinea = false;
+                    continue;
+                }
+
+                try {
+                    String[] partes = linea.split(",", 3);
+                    if (partes.length != 3) {
+                        throw new IllegalArgumentException(
+                            "se esperaban 3 columnas (codigo, nombre, patron) y se "
+                            + "encontraron " + partes.length);
+                    }
+
+                    String codigo = partes[0].trim();
+                    String nombre = partes[1].trim();
+                    String patronTexto = limpiarPatronTexto(partes[2].trim());
+
+                    if (codigo.isEmpty() || nombre.isEmpty() || patronTexto.isEmpty()) {
+                        throw new IllegalArgumentException(
+                            "código, nombre o patrón vacío");
+                    }
+
+                    if (controlador.existeCodigo(codigo)) {
+                        throw new IllegalArgumentException(
+                            "el código '" + codigo + "' ya existe en el sistema");
+                    }
+
+                    int[][] matriz = parsearMatrizCsv(patronTexto);
+
+                    Patron patron = new Patron(codigo, nombre, matriz);
+                    if (controlador.agregarPatron(patron)) {
+                        modeloTabla.addRow(new Object[]{codigo, nombre});
+                        agregados++;
+                    } else {
+                        throw new IllegalArgumentException(
+                            "el código '" + codigo + "' ya existe en el sistema");
+                    }
+
+                } catch (IllegalArgumentException ex) {
+                    errores.add("Línea " + numeroLinea + ": " + ex.getMessage());
+                }
+            }
+
+        } catch (java.io.IOException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "No se pudo leer el archivo: " + ex.getMessage(),
+                "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        StringBuilder resumen = new StringBuilder();
+        resumen.append("Patrones agregados: ").append(agregados).append("\n");
+        if (!errores.isEmpty()) {
+            resumen.append("Líneas con error (").append(errores.size()).append("):\n");
+            for (String err : errores) {
+                resumen.append(" - ").append(err).append("\n");
+            }
+        }
+
+        javax.swing.JOptionPane.showMessageDialog(this,
+            resumen.toString(),
+            errores.isEmpty() ? "Carga completada" : "Carga completada con errores",
+            errores.isEmpty()
+                ? javax.swing.JOptionPane.INFORMATION_MESSAGE
+                : javax.swing.JOptionPane.WARNING_MESSAGE);
+    }
+
+    /**
+     * Elimina los valores vacíos producidos por ';' sobrantes (por ejemplo
+     * cuando el CSV viene de Excel con columnas vacías arrastradas:
+     * "1;0;1;;;;;"). Devuelve el patrón solo con los valores reales,
+     * unidos de nuevo con ';'.
+     */
+    private String limpiarPatronTexto(String patronTexto) {
+        String[] valores = patronTexto.split(";");
+        java.util.List<String> valoresLimpios = new java.util.ArrayList<>();
+        for (String v : valores) {
+            if (!v.trim().isEmpty()) {
+                valoresLimpios.add(v.trim());
+            }
+        }
+        return String.join(";", valoresLimpios);
+    }
+
+    /**
+     * Convierte el texto del patrón en el CSV (valores separados por ';')
+     * en una matriz N x N, donde N = raíz cuadrada de la cantidad de valores.
+     */
+    private int[][] parsearMatrizCsv(String patronTexto) {
+        String[] valores = patronTexto.split(";");
+        int total = valores.length;
+
+        int n = (int) Math.round(Math.sqrt(total));
+        if (n * n != total) {
+            throw new IllegalArgumentException(
+                "el patrón tiene " + total + " valores, que no forman una "
+                + "matriz cuadrada (N x N)");
+        }
+
+        int[][] matriz = new int[n][n];
+        int indice = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                try {
+                    matriz[i][j] = Integer.parseInt(valores[indice].trim());
+                } catch (NumberFormatException nfe) {
+                    throw new IllegalArgumentException(
+                        "el valor '" + valores[indice] + "' no es un número entero");
+                }
+                indice++;
+            }
+        }
+        return matriz;
+    }
 
     /**
      * @param args the command line arguments
