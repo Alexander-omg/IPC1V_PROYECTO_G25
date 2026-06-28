@@ -1,23 +1,29 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package Vista;
 
-/**
- *
- * @author LUISFER
- */
+import Controlador.ControladorPatrones;
+import Modelo.Patron;
+import javax.swing.table.DefaultTableModel;
+
 public class GestionPatrones extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GestionPatrones.class.getName());
+    private ControladorPatrones controlador;
+    private DefaultTableModel modeloTabla;
 
     /**
      * Creates new form GestionPatrones
      */
     public GestionPatrones() {
-        initComponents();
-    }
+    initComponents();
+
+    controlador = new ControladorPatrones();
+
+    modeloTabla = new DefaultTableModel();
+    modeloTabla.addColumn("Código");
+    modeloTabla.addColumn("Nombre");
+
+    jTable2.setModel(modeloTabla);
+}
 
     /**
      * This method is called from within the constructor to initialize the form.

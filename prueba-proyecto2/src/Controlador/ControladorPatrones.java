@@ -1,13 +1,21 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Controlador;
 
-/**
- *
- * @author LUISFER
- */
+import Modelo.Patron;
+import java.util.ArrayList;
+
 public class ControladorPatrones {
-    
+
+    private ArrayList<Patron> listaPatrones;
+
+    public ControladorPatrones() {
+        listaPatrones = new ArrayList<>();
+    }
+
+    public void agregarPatron(Patron patron) {
+        listaPatrones.add(patron);
+    }
+
+    public ArrayList<Patron> getListaPatrones() {
+        return listaPatrones;
+    }
 }
