@@ -4,8 +4,6 @@
 
 Curso: Introducción a la Programación y Computación 1
 
-Sección: E
-
 Grupo: 25
 
 ### Integrantes
