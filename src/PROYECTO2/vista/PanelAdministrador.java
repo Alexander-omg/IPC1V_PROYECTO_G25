@@ -541,98 +541,60 @@ for (Investigador inv : controlador.getInvestigadores()) {
 
     private void btnCargarCSVInvestigadoresActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCargarCSVInvestigadoresActionPerformed
         // TODO add your handling code here:
-        JFileChooser selector = new JFileChooser();
+JFileChooser fileChooser = new JFileChooser();
 
-int opcion = selector.showOpenDialog(this);
+    int seleccion = fileChooser.showOpenDialog(this);
 
-if (opcion == JFileChooser.APPROVE_OPTION) {
+    if (seleccion == JFileChooser.APPROVE_OPTION) {
+        java.io.File archivo = fileChooser.getSelectedFile();
 
-    String ruta = selector.getSelectedFile().getAbsolutePath();
+        try {
+            BufferedReader br = new BufferedReader(new FileReader(archivo));
 
-    try {
-        BufferedReader br = new BufferedReader(
-                new FileReader(ruta));
+            String linea;
+            int contador = 0;
 
-        String linea;
+            br.readLine(); // saltar encabezado
 
-        while ((linea = br.readLine()) != null) {
+            while ((linea = br.readLine()) != null) {
+                String[] datos = linea.split(",");
 
-            String[] datos = linea.split(",");
+                if (datos.length < 5) {
+                    continue;
+                }
 
-            String codigo = datos[0];
-            String nombre = datos[1];
-            String genero = datos[2];
-            String contrasena = datos[3];
+                String codigo = datos[0].trim();
+                String nombre = datos[1].trim();
+                String genero = datos[2].trim();
+                int experimentos = Integer.parseInt(datos[3].trim());
+                String contrasena = datos[4].trim();
 
-            Investigador inv = new Investigador(
-                    codigo,
-                    nombre,
-                    genero,
-                    contrasena
-            );
+                Investigador inv = new Investigador(
+                        codigo,
+                        nombre,
+                        genero,
+                        contrasena
+                );
 
-            controlador.agregarInvestigador(inv);
-        }
+                inv.setExperimentos(experimentos);
 
-        br.close();
-
-        JOptionPane.showMessageDialog(this,
-                "Investigadores cargados correctamente");
-
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(this,
-                "Error al leer el archivo");
-    }
-}
-        javax.swing.JFileChooser fileChooser = new javax.swing.JFileChooser();
-
-int seleccion = fileChooser.showOpenDialog(this);
-
-if (seleccion == javax.swing.JFileChooser.APPROVE_OPTION) {
-    java.io.File archivo = fileChooser.getSelectedFile();
-
-    try {
-        java.io.BufferedReader br = new java.io.BufferedReader(
-                new java.io.FileReader(archivo)
-        );
-
-        String linea;
-        int contador = 0;
-
-        br.readLine(); // saltar encabezado
-
-        while ((linea = br.readLine()) != null) {
-            String[] datos = linea.split(",");
-
-            String codigo = datos[0].trim();
-            String nombre = datos[1].trim();
-            String genero = datos[2].trim();
-            String contrasena = datos[4].trim();
-
-            Investigador inv = new Investigador(
-                    codigo,
-                    nombre,
-                    genero,
-                    contrasena
-            );
-
-            if (controlador.agregarInvestigador(inv)) {
-                contador++;
+                if (controlador.agregarInvestigador(inv)) {
+                    contador++;
+                }
             }
-        }
 
-        br.close();
+            br.close();
 
-        JOptionPane.showMessageDialog(this,
-                "Investigadores cargados: " + contador);
+            JOptionPane.showMessageDialog(this,
+                    "Investigadores cargados: " + contador);
 
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(this,
-                "Error al cargar el archivo CSV");
-    }
-}
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(this,
+                    "Error al cargar el archivo CSV");             
     }//GEN-LAST:event_btnCargarCSVInvestigadoresActionPerformed
-
+}
+    }
     private void btnGuardarDatosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarDatosActionPerformed
         // TODO add your handling code here:
         Serializador.guardarObjeto(

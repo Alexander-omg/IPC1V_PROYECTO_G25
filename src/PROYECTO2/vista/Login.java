@@ -105,11 +105,16 @@ if (codigo.equals("admin") && contra.equals("admin")) {
     ArrayList<Investigador> investigadores =
             (ArrayList<Investigador>)
             Serializador.cargarObjeto("investigadores.bin");
+    System.out.println("Investigadores cargados: " + investigadores);
 
     boolean encontrado = false;
 
     if (investigadores != null) {
         for (Investigador inv : investigadores) {
+            System.out.println(
+        "Codigo: " + inv.getCodigo()
+        + " | Contraseña: " + inv.getContrasena());
+            
             if (inv.getCodigo().equals(codigo)
                     && inv.getContrasena().equals(contra)) {
 
@@ -119,6 +124,7 @@ if (codigo.equals("admin") && contra.equals("admin")) {
 
                 encontrado = true;
                 break;
+                
             }
         }
     }
